@@ -4,7 +4,7 @@
 
 UI顶部为输入和结果展示的文本框，文本框下添加按钮，按钮的内容为数字0-9、小数点、+、-、*、/、=、退格ce、清空c，大致如下图所示
 
-<img src="https://raw.githubusercontent.com/BartoY/Calculator-Design/main/Calculator.png"  alt="计算器UI" style="zoom: 33%;" />
+![计算器UI](https://github.com/BartoY/Calculator-Design/blob/main/image-20201224141925433.png)
 
 UI界面通过Swing组件来设计。
 
