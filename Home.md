@@ -67,7 +67,7 @@ JFrame 类的常用构造方法如下所示。
         JFrame frame = new JFrame("计算器1.0");
         frame.setBounds(100,100,385,620);
 		
-		frame.setVisible(true);
+	frame.setVisible(true);
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 ```
@@ -85,15 +85,15 @@ JPanel 是一种中间层容器，它能容纳组件并将组件组合在一起�
 定义了两块面板，其中面板一添加了文本框并将其放置在面板顶部，布局管理器为 BoraderLayout，面板二用来放置已经定义好的按钮，布局管理器为 FlowLayout。具体代码如下：
 
 ```java
-		JPanel panel1 = new JPanel();
+	JPanel panel1 = new JPanel();
         JPanel panel2 = new JPanel();
 
-		panel1.add(textField);
+	panel1.add(textField);
         panel1.setLayout(new BorderLayout());
         panel2.setLayout(new FlowLayout());
-		panel2.add(buttons[i]);
+	panel2.add(buttons[i]);
 
-		frame.add(panel1,BorderLayout.NORTH);
+	frame.add(panel1,BorderLayout.NORTH);
         frame.add(panel2,BorderLayout.CENTER);
 ```
 
@@ -112,8 +112,8 @@ JPanel 是一种中间层容器，它能容纳组件并将组件组合在一起�
 按钮部分首先定义了大小为20的按钮数组，然后依次对每个按钮进行赋值，将所有按钮依次添加到panel2当中并定义按钮大小和字体格式，详细代码如下：
 
 ```java
-		JButton[] buttons = new JButton[20];
-		buttons[1] = new JButton("C");
+	JButton[] buttons = new JButton[20];
+	buttons[1] = new JButton("C");
         buttons[2] = new JButton("CE");
 
         buttons[3] = new JButton("/");
@@ -136,7 +136,7 @@ JPanel 是一种中间层容器，它能容纳组件并将组件组合在一起�
         buttons[17] = new JButton("0");
         buttons[18] = new JButton("=");
 
-		for (int i = 1; i <= 18; i++) {
+	for (int i = 1; i <= 18; i++) {
             if (i == 1 || i == 18) {
                 buttons[i].setPreferredSize(new Dimension(175, 90));
                 buttons[i].setFont(new Font("宋体", Font.CENTER_BASELINE, 25));
@@ -163,9 +163,9 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
 本次设计文本框通过 JTextField来设计实现，先定义了一个新的文本框，然后设置了文本框的大小并对文本框中的字体进行设置，最后将文本框放置在panel1中，详细代码如下：
 
 ```java
-		JTextField textField = new JTextField();
+	JTextField textField = new JTextField();
         textField.setPreferredSize(new Dimension(355,100));
-		textField.setFont(new Font("宋体",Font.CENTER_BASELINE,25));
+	textField.setFont(new Font("宋体",Font.CENTER_BASELINE,25));
 ```
 
 **UI实现界面如下图所示：**
