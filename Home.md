@@ -185,7 +185,7 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
 为每个按钮添加动作事件监听器,点击按钮后执行相应操作，例如，点击数字或符号按钮后在文本框内输入相应的数字或符号，点击清零或退格键后对文本框中的内容清空或退格，点击”=“按钮后对文本框中的内容进行判断执行两数的运算并得出结果返回到文本框内。详细代码如下：
 
 ```java
-		//Monitor, which processes the event source and displays it to a text box
+	//Monitor, which processes the event source and displays it to a text box
 
         // Button 'C', after listening to the button, clear
         buttons[1].addActionListener(new ActionListener() {
