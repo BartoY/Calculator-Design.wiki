@@ -172,3 +172,158 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
 **UI实现界面如下图所示：**
 
 ![](https://github.com/BartoY/Calculator-Design/blob/main/image-20201225214822987.png)
+
+**动作事件监听器**
+
+动作事件监听器是Swing中比较常用的事件监听器，很多组件的动作都会使用它监听，像按钮被里击、列表框中选择一项等。与动作事件监听器有关的信息如下。
+
+- 事件名称：ActionEvent。
+- 事件监听接口: ActionListener。
+- 事件相关方法：addActionListener() 添加监听，removeActionListener() 删除监听。
+- 涉及事件源：JButton、JList、JTextField 等。
+
+为每个按钮添加动作事件监听器,点击按钮后执行相应操作，例如，点击数字或符号按钮后在文本框内输入相应的数字或符号，点击清零或退格键后对文本框中的内容清空或退格，点击”=“按钮后对文本框中的内容进行判断执行两数的运算并得出结果返回到文本框内。详细代码如下：
+
+```java
+		//Monitor, which processes the event source and displays it to a text box
+
+        // Button 'C', after listening to the button, clear
+        buttons[1].addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                textField.setText("");
+                s.delete(0, s.length());
+            }
+        });
+
+        // Button 'CE', listen to button backspace
+        buttons[2].addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (s.length() != 0) {
+                    s.delete(s.length() - 1, s.length());
+                    String str = s.toString();
+                    textField.setText(str);
+                }
+            }
+        });
+
+        buttons[3].addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                if (s.length() != 0) {// The first number cannot be a division sign
+
+                    int length = s.length();
+                    String over = s.substring(length - 1, length);
+
+                    if (!("/".equals(over))) {// Cannot continue to enter two divisions
+                        s.append("/");
+                        String str = s.toString();
+                        textField.setText(str);
+                    }
+                }
+            }
+        });
+
+        buttons[4].addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                s.append("7");
+                String str = s.toString();
+                textField.setText(str);
+            }
+        });
+
+		// Click the button "=" to calculate the result
+        buttons[18].addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (s.length() != 0) {
+                    String ss = null;
+
+                    // The first number cannot be an equal sign
+                    if (s.toString().length() != 0) {
+
+                        // The judgment is entered in THE GUI page. If it is a symbol plus a number, fill it with zero and assign the value to SS
+                        if (s.toString().length() == 2) {
+                            ss = s.insert(0, 0).toString();
+                        } else {
+                            ss = s.toString();
+                        }
+
+                    } else {// Input by keyboard. If it is a symbol plus a number, fill it with zero and assign the input value to SS
+                        if (textField.getText().toString().length() == 2) {
+                            StringBuffer stbu = new StringBuffer(textField.getText());
+                            ss = stbu.insert(0, 0).toString();
+                        } else {
+                            ss = textField.getText().toString();
+                        }
+
+                    }
+
+                    String index = "[-]|[+]|[/]|[*]";
+                    String number[] = ss.split(index);//The split() method splits the string based on a given regular expression
+                    int count = number.length;//The count record is split into segments
+
+                    if (count > 2) {
+                        textField.setText("暂未实现连续计算");
+
+                    } else {
+                        Double num[] = new Double[count];
+
+                        for (int i = 0; i < count; i++) {
+                            num[i] = Double.parseDouble(number[i]);
+
+                        }
+
+                        double result = 0;
+
+                        if (ss.contains("*")) {
+                            result = num[0];
+
+                            for (int i = 1; i < count; i++) {
+                                result *= num[i];
+                            }
+                        }
+                        if (ss.contains("/")) {
+                            result = num[0];
+
+                            for (int i = 1; i < count; i++) {
+                                if (num[i] == 0) {
+                                    textField.setText("错误");
+                                    return;
+                                } else {
+                                    result /= num[i];
+                                }
+
+
+                            }
+                        }
+
+                        if (ss.contains("-")) {
+                            result = num[0];
+
+                            for (int i = 1; i < count; i++) {
+                                result -= num[i];
+                            }
+                        }
+
+                        if (ss.contains("+")) {
+                            result = num[0];
+
+                            for (int i = 1; i < count; i++) {
+                                result += num[i];
+                            }
+                        }
+
+                        textField.setText(ss + "=" + result);
+                    }
+
+                }
+
+
+            }
+        });
+```
+
+
