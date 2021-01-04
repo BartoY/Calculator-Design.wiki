@@ -197,7 +197,7 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
 
         // Button 'CE', listen to button backspace
         buttons[2].addActionListener(new ActionListener() {
-            @Override
+            
             public void actionPerformed(ActionEvent e) {
                 if (s.length() != 0) {
                     s.delete(s.length() - 1, s.length());
@@ -208,7 +208,7 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
         });
 
         buttons[3].addActionListener(new ActionListener() {
-            @Override
+            
             public void actionPerformed(ActionEvent e) {
 
                 if (s.length() != 0) {// The first number cannot be a division sign
@@ -226,7 +226,7 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
         });
 
         buttons[4].addActionListener(new ActionListener() {
-            @Override
+            
             public void actionPerformed(ActionEvent e) {
                 s.append("7");
                 String str = s.toString();
@@ -236,7 +236,7 @@ Swing中使用 JTextField 类实现一个单行文本框，它允许用户输入
 
 		// Click the button "=" to calculate the result
         buttons[18].addActionListener(new ActionListener() {
-            @Override
+            
             public void actionPerformed(ActionEvent e) {
                 if (s.length() != 0) {
                     String ss = null;
